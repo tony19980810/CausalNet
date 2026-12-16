@@ -16,9 +16,34 @@ Micro-expression recognition (MER) is a highly challenging task in affective com
 
 ![image](image/Main.png)
 
-## 📄Paper
+## 🚨 **Erratum (12. 2026):**
 
-Main Paper: [link](https://arxiv.org/abs/2508.06640)
+During a recent self-review of our paper, we identified several errors and inconsistencies. We have corrected them in the updated arXiv version [link](https://arxiv.org/abs/2508.06640). These corrections do not affect the paper’s core contributions, qualitative findings, or main conclusions. We sincerely apologize for these errors and any confusion they may have caused. The details are provided below.
+
+### 1. Correction of Calculation Errors
+
+- **Composite dataset (Tables 1):** We identified a calculation error in the aggregation of evaluation results. Using the original per-run statistical records of CASME II, SMIC, and SAMM, we recalculated the composite evaluation metrics and their standard deviations.
+
+| Metric | Original | Corrected |
+|--------|----------|-----------|
+| UF1 | 89.30 ± 0.72 | 89.34 ± 0.69 |
+| UAR | 89.41 ± 0.84 | 89.44 ± 0.85 |
+| ACC | 90.77 ± 0.65 | 90.81 ± 0.59 |
+
+The pretrained model weights [link](https://pan.baidu.com/s/1GHcStkaPE7iEh1_oUs2Wmw?pwd=6666) and evaluation code (eval.py) have been publicly available since the initial release of this repository. The released weights achieve performance exceeding the corrected mean values reported above, which can be independently verified using the provided evaluation code.
+
+- **SAMM (Table 1):** We corrected a typographical error in the standard deviation of UAR from 1.15 to 2.15. The mean value remains unchanged.
+- **Five-class MMEW (Supplementary Material):** As the original experimental records could not be recovered, we reproduced the experiment and updated the reported accuracy from 82.32 ± 0.82% to 82.44% based on a single reproduction run.
+
+### 2. Correction of Evaluation Metric Formulas
+
+We corrected the mathematical definitions of UF1, UAR, and ACC in the supplementary material. These errors were confined to the written formulas. The experimental results were computed using the correct metric implementations, as can be verified in the initial version of our publicly released evaluation code.
+
+### 3. Other Corrections
+
+We also corrected several other minor errors and inconsistencies throughout the paper.
+
+
 
 ## ✨Video
 
