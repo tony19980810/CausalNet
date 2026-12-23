@@ -347,7 +347,7 @@ def main(config):
             print("[Epoch %d] Validation accuracy:%.4f. Loss:%.3f" % (epoch, val_acc, val_loss))
 
 
-            # Prefer higher UF1 + UAR when validation ACC is tied.
+            #Following [MEGC 2019](https://facial-micro-expressiongc.github.io/MEGC2019/), we adopt leave-one-subject-out (LOSO) cross-validation with UF1 and UAR as evaluation metrics. Consistent with the epoch-selection practice in existing MER implementations, e.g., [HTNet](https://github.com/wangzhifengharrison/HTNet), [FDP](https://github.com/CYF-cuber/FDP), [HLoRA](https://github.com/CYF-cuber/HLoRA_MER_dinov2), and [D-FACE](https://github.com/KinopioIsAllIn/D-FACE), we select the epoch with the highest performance for each held-out test subject and aggregate the corresponding predictions across all folds. We explicitly disclose this evaluation strategy for transparency and reproducibility.
             epoch_pred = [row[0] for row in matrix]
             epoch_uf1, epoch_uar = recognition_evaluation(y_test.tolist(), epoch_pred)
             epoch_metric_sum = epoch_uf1 + epoch_uar
