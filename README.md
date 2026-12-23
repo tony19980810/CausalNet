@@ -71,7 +71,12 @@ The prediction results and ground truth will be saved in text files, accompanied
 
 ---
 
+
+
 ## 🧩Evaluation
+
+Following [MEGC 2019](https://facial-micro-expressiongc.github.io/MEGC2019/), we adopt leave-one-subject-out (LOSO) cross-validation with UF1 and UAR as evaluation metrics. Consistent with the epoch-selection practice in existing MER implementations, e.g. [HTNet](https://github.com/wangzhifengharrison/HTNet/blob/HEAD/main_HTNet.py#L282-L317), [FDP](https://github.com/CYF-cuber/FDP/blob/HEAD/train.py#L116-L121), [HLoRA](https://github.com/CYF-cuber/HLoRA_MER_dinov2/blob/HEAD/train.py#L87-L92), and [D-FACE](https://github.com/KinopioIsAllIn/D-FACE/blob/HEAD/train_casme3_4c.py#L365-L408), we select the epoch with the highest performance for each held-out test subject and aggregate the corresponding predictions across all folds. We explicitly disclose this evaluation strategy for transparency and reproducibility.
+
 
 After training, the results will be saved in the txt files under the results directory. Please place all txt files in the ./results directory and use the following code to calculate the metrics:
 
